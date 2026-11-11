@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /*
@@ -20,7 +21,7 @@ public enum WorldObject
     Unknown
 }
 
-struct ObjectData{
+public struct ObjectData{
     WorldObject objectType;
     uint servingSize;
     uint liters;
@@ -34,7 +35,7 @@ struct ObjectData{
     float treatLiters;
 
     // Constructor.
-    ObjectData(WorldObject type, uint size, uint inLiters, uint inProd, uint inManu, uint inTreat)
+    public ObjectData(WorldObject type, uint inLiters, uint inProd, uint inManu, uint inTreat, uint size = 4)
     {
         objectType = type;
         servingSize = size;
@@ -51,10 +52,29 @@ struct ObjectData{
 
 public class DataManager : MonoBehaviour
 {
+    public Dictionary<WorldObject, ObjectData> data;
+
+    // Awake is called before Start.
+    void Awake()
+    {
+        // Initialize demonstration object data.
+        data.Add(WorldObject.Apple, new ObjectData(WorldObject.Apple, 822, 68, 16, 15));            // Per kg.
+        data.Add(WorldObject.Beef, new ObjectData(WorldObject.Beef, 15415, 94, 4, 3));              // Per kg.
+        data.Add(WorldObject.Beer, new ObjectData(WorldObject.Beer, 298, 85, 6, 9, 250));           // For one cup.
+        data.Add(WorldObject.Chocolate, new ObjectData(WorldObject.Chocolate, 17196, 98, 1, 1));    // Per kg.
+        data.Add(WorldObject.Coffee, new ObjectData(WorldObject.Coffee, 132, 96, 1, 3));            // For one cup.
+        data.Add(WorldObject.Eggs, new ObjectData(WorldObject.Eggs, 822, 68, 16, 15));              // Per egg.
+        data.Add(WorldObject.Pasta, new ObjectData(WorldObject.Pasta, 1849, 70, 19, 11));           // Per kg.
+        data.Add(WorldObject.Pizza, new ObjectData(WorldObject.Pizza, 1259, 76, 14, 10));           // Per pizza.
+        data.Add(WorldObject.Rice, new ObjectData(WorldObject.Rice, 2497, 68, 20, 11));             // Per kg.
+        data.Add(WorldObject.Tofu, new ObjectData(WorldObject.Tofu, 2520, 3, 95, 2));               // Per kg.
+        data.Add(WorldObject.Unknown, new ObjectData(WorldObject. Unknown, 0, 0, 0, 0, 0));         
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
