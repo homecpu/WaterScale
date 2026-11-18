@@ -25,6 +25,7 @@ public struct ObjectData{
     WorldObject objectType;
     uint servingSize;
     uint liters;
+    public uint Liters => liters;
     
     uint production;    // Percentage of water needed to grow materials.
     uint manufacturing; // Percentage of water needed to process materials.
@@ -52,7 +53,7 @@ public struct ObjectData{
 
 public class DataManager : MonoBehaviour
 {
-    public Dictionary<WorldObject, ObjectData> data;
+    public Dictionary<WorldObject, ObjectData> data = new Dictionary<WorldObject, ObjectData>();
 
     // Awake is called before Start.
     void Awake()
