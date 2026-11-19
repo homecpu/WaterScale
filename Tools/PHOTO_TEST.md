@@ -1,68 +1,66 @@
-# 照片检测验证
+# Photo Detection Verification
 
-当前版本在电脑上用 YOLO 处理照片，Unity 加载真实检测结果并显示照片、检测框、类别和既有用水数据。
-它适合先在 Unity Game 视图验证。Quest 实时相机、头显空间 UI 和端侧推理尚未接入。
+This version runs YOLO on a computer to process a photo. Unity loads the detection results and displays the photo, bounding boxes, classes, and existing water-use data.
+Start by verifying the results in Unity's Game view. Live Quest camera input, headset spatial UI, and on-device inference have yet to be integrated into this photo workflow.
 
-## 1. 生成检测结果
+## 1. Generate Detection Results
 
-使用 Python 3.10 或更高版本，在项目目录打开终端运行：
+Use Python 3.10 or later. Open a terminal in the project directory and run the following commands.
 
     python3 -m venv .venv-photo
     source .venv-photo/bin/activate
     python -m pip install -r Tools/requirements-photo.txt
-    python Tools/detect_photo.py "/照片的完整路径.jpg"
+    python Tools/detect_photo.py "/full/path/to/photo.jpg"
 
-第一次运行会下载 YOLO11n 模型，需要联网。推荐先用清晰的苹果或披萨照片。
-脚本会纠正手机照片旋转方向，输出到 Assets/StreamingAssets/PhotoDetection：
-photo.jpg 和 detections.json。Unity 显示的是处理后的同一张照片。
+The first run downloads the YOLO11n model and requires an internet connection. Start with a clear photo of an apple or pizza.
+The script corrects the orientation of phone photos and writes photo.jpg and detections.json to Assets/StreamingAssets/PhotoDetection.
+Unity displays the same processed photo.
 
-默认 COCO 模型在当前映射中只覆盖 Apple、Pizza。
-杯子不会被当作 Coffee，瓶子不会被当作 Beer。
-其他类别需要用这些名称训练检测模型：
-apple, beef, beer, chocolate, coffee, eggs, pasta, pizza, rice, tofu。
+With the current class mapping, the default COCO model supports Apple and Pizza.
+Cups are excluded from the Coffee mapping, and bottles are excluded from the Beer mapping.
+For other classes, train a detection model using these label names.
 
-已有自定义模型时：
+apple, beef, beer, chocolate, coffee, eggs, pasta, pizza, rice, tofu
 
-    python Tools/detect_photo.py "/照片路径.jpg" --weights "/模型路径/best.pt"
+To use an existing custom model, run the following command.
 
-## 2. 在 Unity 验证
+    python Tools/detect_photo.py "/path/to/photo.jpg" --weights "/path/to/model/best.pt"
 
-1. Unity Hub 添加本项目，使用 6000.6.7f1 打开。
-2. 等待导入完成，检查 Console 没有编译错误。
-3. 菜单选择 WaterVis > Create Photo Detection Scene，按提示保存已有场景。
-4. 点击 Play，在 Game 视图查看照片。
-5. 苹果应显示 Apple、置信度和 822 L (per kg)，披萨应显示 Pizza 和 1259 L (per pizza)。
-6. 把框位置与照片中的实物比较。用不含目标物的照片重新运行脚本，
-   停止再进入 Play，检查是否显示 0 detections。
-7. 如果显示 0，查看照片中是否属于模型支持类别、物体是否过小或遮挡。
-   0 是真实模型结果。单张照片无法证明所有类别都识别正确。
+## 2. Verify in Unity
 
-822 L 等数字直接使用 DataManager 现有演示数据和计量单位，
-不根据照片估算实物重量。数据本身需由项目作者核验。
+1. Add this project in Unity Hub and open it with version 6000.6.7f1.
+2. Wait for the import to finish and check the Console for compilation errors.
+3. Select WaterVis > Create Photo Detection Scene from the menu. Save the existing scene when prompted.
+4. Click Play and view the photo in the Game view.
+5. An apple should display Apple, its confidence score, and 822 L (per kg). A pizza should display Pizza and 1259 L (per pizza).
+6. Compare the bounding boxes with the objects in the photo. Run the script again with a photo containing no target objects, stop Play mode, then enter Play mode again and check for 0 detections.
+7. If the result is 0, check whether the photo contains a supported class and whether the object is too small or occluded. A result of 0 reflects the model's output. One photo is insufficient to verify recognition across all classes.
 
-## 后续 Quest 3
+Values such as 822 L use the existing demonstration data and units in DataManager.
+Object weight is not estimated from the photo. The project authors should verify the data itself.
 
-保留类别到 WorldObject 的映射，后续加入 PassthroughCameraAccess
-和 Unity Inference Engine 实时推理，替换离线 JSON 输入。
-当前照片预览为屏幕 UI，Quest 世界空间 UI 和 Quest 3 相机流程需单独实现、真机验证。
+## Future Quest 3 Integration
 
-## 鸡蛋检测选项
+Keep the mapping from detected classes to WorldObject. Add PassthroughCameraAccess and Unity Inference Engine for real-time inference to replace the offline JSON input.
+The current photo preview uses screen-space UI. Quest world-space UI and the Quest 3 camera workflow require separate implementation and testing on a physical headset.
 
-先安装文字编码依赖（在已激活的虚拟环境中）：
+## Egg Detection Option
+
+First, install the text-encoding dependency in the activated virtual environment.
 
     python -m pip install 'git+https://github.com/ultralytics/CLIP.git'
 
-实时模式：
+For live detection, run the following command.
 
     python Tools/live_camera.py --eggs
 
-照片模式：
+For photo detection, run the following command.
 
-    python Tools/detect_photo.py "/鸡蛋照片路径.jpg" --eggs
+    python Tools/detect_photo.py "/path/to/egg-photo.jpg" --eggs
 
-首次启动会联网下载 YOLO-World 和文字编码模型，等待初始化。
---eggs 模式使用 apple、pizza、egg 三个文字类别，egg 映射至已有 Eggs。
-不加 --eggs 时继续使用原模型。--eggs 与 --weights 同时使用时须提供 YOLO-World 模型。
-Unity 场景、服务地址和 Quest APK 无需修改。更换照片后停止再进入 Play。
-请用一枚带壳鸡蛋、不同背景/距离和无鸡蛋的场景测试漏检及误报。
-当前没有用你的鸡蛋实物验证准确率，较大模型也可能降低 Mac 实时帧率。
+The first launch downloads YOLO-World and the text-encoding model. Allow initialization to finish.
+The --eggs mode uses three text classes, apple, pizza, and egg. The egg label maps to the existing Eggs class.
+Omitting --eggs keeps the original model behavior. When combining --eggs with --weights, provide a YOLO-World model.
+The existing Unity scene, service address, and Quest APK can be reused. After changing the photo, stop Play mode and enter it again.
+Test with a whole egg in its shell, different backgrounds and distances, and scenes containing no eggs to check for missed detections and false positives.
+Accuracy has yet to be verified with your physical eggs. The larger model may also reduce the real-time frame rate on a Mac.
