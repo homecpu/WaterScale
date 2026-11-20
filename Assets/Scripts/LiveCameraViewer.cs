@@ -17,6 +17,7 @@ public class LiveCameraFrame
 public class LiveCameraViewer : MonoBehaviour
 {
     public string serverUrl = "http://127.0.0.1:8765";
+    public string sourceLabel = "Computer camera";
     public RawImage video;
     public Text status;
     public DataManager dataManager;
@@ -43,7 +44,7 @@ public class LiveCameraViewer : MonoBehaviour
         }
     }
 
-    private void ApplyFrame(string json)
+    public void ApplyFrame(string json)
     {
         try
         {
@@ -59,6 +60,8 @@ public class LiveCameraViewer : MonoBehaviour
                 ShowError("Camera stopped updating.");
                 return;
             }
+            if (texture == null)
+                texture = new Texture2D(2, 2, TextureFormat.RGB24, false);
             if (frame.sequence != lastSequence)
             {
                 if (string.IsNullOrEmpty(frame.image) ||
@@ -70,7 +73,7 @@ public class LiveCameraViewer : MonoBehaviour
             video.enabled = true;
             video.texture = texture;
             video.GetComponent<AspectRatioFitter>().aspectRatio = (float)texture.width / texture.height;
-            string summary = "Computer camera | frame " + frame.sequence;
+            string summary = sourceLabel + " | frame " + frame.sequence;
             foreach (var detection in frame.detections ?? Array.Empty<PhotoDetection>())
             {
                 if (!Enum.TryParse(detection.objectType, out WorldObject type) || type == WorldObject.Unknown)
@@ -78,6 +81,8 @@ public class LiveCameraViewer : MonoBehaviour
                 summary += $"\n{type} {detection.confidence:P0}";
                 if (dataManager.data.TryGetValue(type, out ObjectData water))
                     summary += $" | {water.Liters} L ({Unit(type)})";
+                else
+                    summary += " | Water data unavailable";
             }
             status.text = summary;
         }
@@ -99,7 +104,7 @@ public class LiveCameraViewer : MonoBehaviour
         }
     }
 
-    private void ShowError(string message)
+    public void ShowError(string message)
     {
         video.enabled = false;
         status.text = message;

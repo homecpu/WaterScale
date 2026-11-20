@@ -121,3 +121,12 @@ weights/clip/
 # Generated local photo inputs and inference results
 /Assets/StreamingAssets/PhotoDetection/
 /Assets/StreamingAssets/PhotoDetection.meta
+
+# Local OS, Unity recovery and generated build backups
+.DS_Store
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+# Local SDK access credentials
+/Assets/Resources/DevAgentSettings.asset
+/Assets/Resources/DevAgentSettings.asset.meta

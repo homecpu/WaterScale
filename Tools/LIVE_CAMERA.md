@@ -78,3 +78,17 @@ Hierarchy 选择 Live Camera，在 Inspector 找 LiveCameraViewer 的 Server Url
 Unity 场景、服务地址和 Quest APK 无需修改。更换照片后停止再进入 Play。
 请用一枚带壳鸡蛋、不同背景/距离和无鸡蛋的场景测试漏检及误报。
 当前没有用你的鸡蛋实物验证准确率，较大模型也可能降低 Mac 实时帧率。
+
+## Table and computer detection
+
+Restart the camera service to load the added categories.
+
+    python Tools/live_camera.py --eggs
+
+The YOLO-World mode now includes apple, pizza, egg, table, laptop, computer monitor,
+and desktop computer. Laptop, computer monitor and desktop computer map to Computer.
+Without --eggs, the default COCO model supports dining table and laptop, mapped to
+Table and Computer. The COCO tv category is excluded because it may represent a television.
+Photo detection uses the same mapping and supports --eggs.
+Table and Computer display "Water data unavailable" until water-use data is defined.
+Recognition accuracy for your physical table and computer requires testing.

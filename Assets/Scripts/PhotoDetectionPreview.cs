@@ -102,6 +102,8 @@ public class PhotoDetectionPreview : MonoBehaviour
         text.text = $"{type} {detection.confidence:P0}";
         if (dataManager != null && dataManager.data.TryGetValue(type, out ObjectData water))
             text.text += $" | {water.Liters} L ({Unit(type)})";
+        else
+            text.text += " | Water data unavailable";
     }
 
     private static string Unit(WorldObject type)

@@ -5,9 +5,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-TARGETS = {"egg": "Eggs", "apple": "Apple", "beef": "Beef", "beer": "Beer",
-           "chocolate": "Chocolate", "coffee": "Coffee", "eggs": "Eggs",
-           "pasta": "Pasta", "pizza": "Pizza", "rice": "Rice", "tofu": "Tofu"}
+from detection_model import TARGETS
 
 
 class Frames:
@@ -90,7 +88,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--weights", help="Optional model path; with --eggs use YOLO-World weights")
-    parser.add_argument("--eggs", action="store_true", help="Use YOLO-World for apple, pizza and egg")
+    parser.add_argument("--eggs", action="store_true", help="Use YOLO-World for all WaterVis food classes, table, computer and chair")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--confidence", type=float, default=0.35)
@@ -123,7 +121,7 @@ def main():
     worker = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
     print(f"Unity endpoint http://COMPUTER_IP:{args.port}/frame", flush=True)
-    print("Egg mode: YOLO-World apple/pizza/egg." if args.eggs else "Default weights support Apple/Pizza.", flush=True)
+    print("YOLO-World mode: all WaterVis food classes plus table/computer/chair." if args.eggs else "Default weights support Apple/Pizza/Table/Computer (laptop).", flush=True)
     try:
         # AVFoundation must request macOS camera permission on the main thread.
         capture(args, frames, stop)

@@ -64,3 +64,17 @@ Omitting --eggs keeps the original model behavior. When combining --eggs with --
 The existing Unity scene, service address, and Quest APK can be reused. After changing the photo, stop Play mode and enter it again.
 Test with a whole egg in its shell, different backgrounds and distances, and scenes containing no eggs to check for missed detections and false positives.
 Accuracy has yet to be verified with your physical eggs. The larger model may also reduce the real-time frame rate on a Mac.
+
+## Table and computer detection
+
+Restart the camera service to load the added categories.
+
+    python Tools/live_camera.py --eggs
+
+The YOLO-World mode now includes apple, pizza, egg, table, laptop, computer monitor,
+and desktop computer. Laptop, computer monitor and desktop computer map to Computer.
+Without --eggs, the default COCO model supports dining table and laptop, mapped to
+Table and Computer. The COCO tv category is excluded because it may represent a television.
+Photo detection uses the same mapping and supports --eggs.
+Table and Computer display "Water data unavailable" until water-use data is defined.
+Recognition accuracy for your physical table and computer requires testing.

@@ -18,7 +18,10 @@ public enum WorldObject
     Pizza,
     Rice,
     Tofu,
-    Unknown
+    Unknown,
+    Table,
+    Computer,
+    Chair
 }
 
 public struct ObjectData{
