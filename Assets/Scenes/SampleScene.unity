@@ -3941,6 +3941,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: WaterParent
       objectReference: {fileID: 0}
+    - target: {fileID: 7863752812125410756, guid: 6e57ab0cef3d6e347be871de2cb54236, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 570
+      objectReference: {fileID: 0}
+    - target: {fileID: 7863752812125410756, guid: 6e57ab0cef3d6e347be871de2cb54236, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 380
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

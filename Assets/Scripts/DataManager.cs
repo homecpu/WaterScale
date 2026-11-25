@@ -25,7 +25,7 @@ public enum WorldObject
 }
 
 public struct ObjectData{
-    WorldObject objectType;
+    public WorldObject objectType;
     uint servingSize;
     uint liters;
     public uint Liters => liters;
