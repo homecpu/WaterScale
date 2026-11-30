@@ -12,9 +12,6 @@ public class WaterVisualizer : MonoBehaviour
     private ObjectData data;
     private int multiplier;
 
-    // test
-    float size = 0f;
-
     void Start()
     {
         camera = Camera.main;
@@ -25,10 +22,8 @@ public class WaterVisualizer : MonoBehaviour
 
     void Update()
     {
-        size += Time.deltaTime / 5;
         RotateCube(1);
-        ScaleCube(size);
-        UpdateUI();
+        // UpdateUI();
     }
 
     void LateUpdate()
