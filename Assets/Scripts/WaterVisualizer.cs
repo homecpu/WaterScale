@@ -4,7 +4,7 @@ using UnityEngine;
 public class WaterVisualizer : MonoBehaviour
 {
     [SerializeField] private TMP_Text label;
-    [SerializeField] private GameObject waterCube;
+    public GameObject waterCube;
     [SerializeField] private float maxSize = 5.0f;
     private Camera viewCamera;
     private ObjectData data;
@@ -81,14 +81,41 @@ public class WaterVisualizer : MonoBehaviour
 
     public void RotateCube(float delta)
     {
-        if (waterCube != null) waterCube.transform.Rotate(0, delta * Time.deltaTime * 25f, 0);
+        if(waterCube == null)
+            return;
+    
+        delta *= Time.deltaTime * 25f;
+        waterCube.transform.Rotate(0f, delta, 0f);
     }
 
     void ScaleCube(float inSize)
     {
-        float limit = Mathf.Max(0.001f, maxSize);
-        float size = Mathf.Clamp(inSize, 0, limit);
-        multiplier = inSize > limit ? Mathf.CeilToInt(inSize / limit) : 1;
-        if (waterCube != null) waterCube.transform.localScale = Vector3.one * size;
+        if(waterCube == null)
+            return;
+
+        Vector3 newSize;
+        if(inSize > maxSize)
+        {
+            newSize = new Vector3(maxSize, maxSize, maxSize);
+            multiplier = Mathf.CeilToInt(inSize / maxSize);
+            return;
+        }
+
+        newSize = new Vector3(inSize, inSize, inSize);
+        waterCube.transform.localScale = newSize;
+        multiplier = 1;
+    }
+
+    void UpdateUI()
+    {
+        string content = data.objectType.ToString();
+        content += "\n";
+        content += "Liters: ";
+        content += data.Liters;
+        content += "\n";
+        if(multiplier > 1)
+            content += "x" + multiplier.ToString();
+
+        label.text = content;
     }
 }
