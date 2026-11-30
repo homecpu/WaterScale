@@ -29,6 +29,9 @@ public struct ObjectData{
     uint servingSize;
     uint liters;
     public uint Liters => liters;
+    public bool UsesTemporaryBeefData => objectType == WorldObject.Table ||
+        objectType == WorldObject.Chair || objectType == WorldObject.Computer;
+    public string DataNote => UsesTemporaryBeefData ? " [temporary beef data]" : "";
     
     uint production;    // Percentage of water needed to grow materials.
     uint manufacturing; // Percentage of water needed to process materials.
@@ -72,6 +75,13 @@ public class DataManager : MonoBehaviour
         data.Add(WorldObject.Pizza, new ObjectData(WorldObject.Pizza, 1259, 76, 14, 10));           // Per pizza.
         data.Add(WorldObject.Rice, new ObjectData(WorldObject.Rice, 2497, 68, 20, 11));             // Per kg.
         data.Add(WorldObject.Tofu, new ObjectData(WorldObject.Tofu, 2520, 3, 95, 2));               // Per kg.
+        // Temporary visualization values copied from Beef, retaining each detected category.
+        foreach (var type in new[] { WorldObject.Table, WorldObject.Chair, WorldObject.Computer })
+        {
+            ObjectData placeholder = data[WorldObject.Beef];
+            placeholder.objectType = type;
+            data.Add(type, placeholder);
+        }
         data.Add(WorldObject.Unknown, new ObjectData(WorldObject. Unknown, 0, 0, 0, 0, 0));         
     }
 }

@@ -80,7 +80,7 @@ public class LiveCameraViewer : MonoBehaviour
                     continue;
                 summary += $"\n{type} {detection.confidence:P0}";
                 if (dataManager.data.TryGetValue(type, out ObjectData water))
-                    summary += $" | {water.Liters} L ({Unit(type)})";
+                    summary += $" | {water.Liters} L ({Unit(type)})" + water.DataNote;
                 else
                     summary += " | Water data unavailable";
             }

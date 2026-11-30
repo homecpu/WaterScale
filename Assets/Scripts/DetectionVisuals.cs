@@ -10,11 +10,13 @@ public class DetectionVisuals : MonoBehaviour
     public float cubeSize = 0.08f;
     public float cubeGap = 0.04f;
     private readonly List<GameObject> markers = new List<GameObject>();
+    private DataManager dataManager;
     private Material lineMaterial;
     private Material cubeMaterial;
 
     private void Awake()
     {
+        dataManager = GetComponent<DataManager>();
         lineMaterial = new Material(Resources.Load<Material>("DetectionOutline"));
         lineMaterial.SetColor("_BaseColor", Color.green);
         cubeMaterial = new Material(Resources.Load<Material>("DetectionCube"));
@@ -57,6 +59,12 @@ public class DetectionVisuals : MonoBehaviour
         }
         if (visualizationPrefab == null)
             cube.GetComponent<Renderer>().sharedMaterial = cubeMaterial;
+        if (visualizationPrefab != null)
+        {
+            var visualizer = cube.GetComponent<WaterVisualizer>();
+            if (visualizer == null) visualizer = cube.AddComponent<WaterVisualizer>();
+            visualizer.ConfigureForDetection(cube);
+        }
         markers.Add(marker);
         return marker;
     }
@@ -93,7 +101,18 @@ public class DetectionVisuals : MonoBehaviour
             Vector3 right = (corners[1] - corners[0]).normalized;
             Vector3 rightCenter = (corners[1] + corners[2]) * 0.5f;
             Transform cube = marker.transform.GetChild(0);
-            cube.position = rightCenter + right * (cubeGap + cubeSize * 0.5f);
+            var visualizer = cube.GetComponent<WaterVisualizer>();
+            float visualScale = 1;
+            if (visualizer != null)
+            {
+                if (dataManager != null && dataManager.data.TryGetValue(detection.Type, out var water))
+                    visualizer.UpdateVis(water);
+                else
+                    visualizer.ShowUnavailable(detection.Type);
+                var mesh = cube.Find("WaterCube");
+                if (mesh != null) visualScale = mesh.localScale.x;
+            }
+            cube.position = rightCenter + right * (cubeGap + cubeSize * visualScale * 0.5f);
             cube.rotation = Quaternion.LookRotation(detection.CaptureForward, detection.CaptureUp);
             cube.localScale = Vector3.one * cubeSize;
         }

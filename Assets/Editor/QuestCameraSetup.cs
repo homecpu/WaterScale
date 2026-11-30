@@ -34,7 +34,7 @@ public static class QuestCameraSetup
         cameraObject.SetActive(true);
         var uploader = viewer.GetComponent<QuestCameraUploader>();
         if (uploader == null) uploader = viewer.gameObject.AddComponent<QuestCameraUploader>();
-        uploader.visualizationPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/WaterCube.prefab");
+        uploader.visualizationPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/WaterParent.prefab");
         uploader.viewer = viewer;
         uploader.cameraAccess = access;
         var manager = Object.FindFirstObjectByType<OVRManager>();

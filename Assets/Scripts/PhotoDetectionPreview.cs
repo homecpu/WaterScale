@@ -101,7 +101,7 @@ public class PhotoDetectionPreview : MonoBehaviour
         text.color = Color.yellow;
         text.text = $"{type} {detection.confidence:P0}";
         if (dataManager != null && dataManager.data.TryGetValue(type, out ObjectData water))
-            text.text += $" | {water.Liters} L ({Unit(type)})";
+            text.text += $" | {water.Liters} L ({Unit(type)})" + water.DataNote;
         else
             text.text += " | Water data unavailable";
     }
