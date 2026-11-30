@@ -110,6 +110,7 @@ public class PhotoDetectionPreview : MonoBehaviour
     {
         switch (type)
         {
+            case WorldObject.Chair: return "per chair";
             case WorldObject.Beer: return "per 250 ml";
             case WorldObject.Coffee: return "per cup";
             case WorldObject.Eggs: return "per egg";

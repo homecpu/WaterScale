@@ -18,6 +18,8 @@ public class LiveCameraViewer : MonoBehaviour
 {
     public string serverUrl = "http://127.0.0.1:8765";
     public string sourceLabel = "Computer camera";
+    public bool selectionOnly;
+    private string selectedSummary;
     public RawImage video;
     public Text status;
     public DataManager dataManager;
@@ -73,6 +75,11 @@ public class LiveCameraViewer : MonoBehaviour
             video.enabled = true;
             video.texture = texture;
             video.GetComponent<AspectRatioFitter>().aspectRatio = (float)texture.width / texture.height;
+            if (selectionOnly)
+            {
+                status.text = selectedSummary ?? "Point at an object and press the trigger to show its water visualization.";
+                return;
+            }
             string summary = sourceLabel + " | frame " + frame.sequence;
             foreach (var detection in frame.detections ?? Array.Empty<PhotoDetection>())
             {
@@ -92,10 +99,21 @@ public class LiveCameraViewer : MonoBehaviour
         }
     }
 
+    public void ShowSelection(WorldObject type, float confidence)
+    {
+        selectedSummary = "Selected: " + type;
+        if (dataManager != null && dataManager.data.TryGetValue(type, out ObjectData water))
+            selectedSummary += $"\nWater: {water.Liters:N0} L ({Unit(type)})" + water.DataNote;
+        else
+            selectedSummary += "\nWater data unavailable";
+        if (status != null) status.text = selectedSummary;
+    }
+
     private static string Unit(WorldObject type)
     {
         switch (type)
         {
+            case WorldObject.Chair: return "per chair";
             case WorldObject.Beer: return "per 250 ml";
             case WorldObject.Coffee: return "per cup";
             case WorldObject.Eggs: return "per egg";

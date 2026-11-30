@@ -12,6 +12,7 @@ public class QuestCameraUploader : MonoBehaviour
     public LiveCameraViewer viewer;
     public PassthroughCameraAccess cameraAccess;
     public GameObject visualizationPrefab;
+    public Transform visualizationAnchor;
     public bool showCameraPreview = false;
     private QuestDetectionResults detectionResults;
     private RenderTexture captureTarget;
@@ -21,12 +22,14 @@ public class QuestCameraUploader : MonoBehaviour
     private IEnumerator Start()
     {
         viewer.enabled = false;
+        viewer.selectionOnly = true;
         viewer.sourceLabel = "Quest 3 detection";
         detectionResults = GetComponent<QuestDetectionResults>();
         if (detectionResults == null) detectionResults = gameObject.AddComponent<QuestDetectionResults>();
         var visuals = GetComponent<DetectionVisuals>();
         if (visuals == null) visuals = gameObject.AddComponent<DetectionVisuals>();
         visuals.visualizationPrefab = visualizationPrefab;
+        if (visualizationAnchor != null) visuals.displayAnchor = visualizationAnchor;
         viewer.video.gameObject.SetActive(showCameraPreview);
         var mainCamera = Camera.main;
         if (mainCamera != null)

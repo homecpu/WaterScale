@@ -277,3 +277,29 @@ After updating these C# scripts and the prefab, rebuild the Quest app. Start
 quest_server.py --eggs, authorize the USB device and apply adb reverse for port 8765.
 Test Apple for label/size, Beef for capped size and multiplier, and Chair for the missing-data
 state. Verify that multiple targets get separate visualizations and all disappear on a blank view.
+
+## Controller selection and fixed visualization
+
+DetectionVisuals now draws outlines during scanning and creates a water visualization
+only after selection. Point either tracked Quest controller's visible ray at a detection
+box until the outline turns yellow, then press that controller's index trigger.
+Release before selecting again. Head gaze does not select objects.
+If boxes overlap, the smallest containing box is selected.
+
+The first selection creates one visualization approximately 0.6 m right, 0.2 m down,
+and 1.5 m ahead of the user's position and horizontal facing direction at that moment.
+Its world position remains fixed for the session. Selecting another detection updates
+the same visualization's data. Losing detections or looking away keeps the selected cube.
+Restarting the app resets this placement. It is session-local and has no saved spatial anchor.
+
+For an explicit placement, add DetectionVisuals to the Live Camera object in QuestDetection,
+assign its Source to QuestDetectionResults (add that component too if necessary), and
+assign Display Anchor to an empty world-space GameObject at the desired location.
+The uploader will reuse these components. The anchor pose is sampled on first selection.
+The existing automatic setup works without manually adding these components.
+
+Rebuild QuestDetection, start quest_server.py --eggs, and establish USB reverse.
+Verify no cube appears before a trigger press, controller-ray yellow hover feedback, one cube after
+selection, no movement when turning/walking, data changes when selecting another target,
+and persistence when the selected object leaves view.
+Controller tracking, trigger input, ray alignment and fixed placement require physical-device testing.
