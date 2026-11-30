@@ -31,6 +31,7 @@ public class QuestDetectionResults : MonoBehaviour
     private float lastUpdate;
 
     [SerializeField] private WaterVisualizer visualizer;
+    [SerializeField] private bool updateVisualizerAutomatically = false;
 
     public void UpdateResults(string json, PassthroughCameraAccess cameraAccess, Pose capturePose)
     {
@@ -79,8 +80,9 @@ public class QuestDetectionResults : MonoBehaviour
         lastUpdate = Time.realtimeSinceStartup;
         ResultsUpdated?.Invoke(current);
         foreach (DetectedWorldObject item in current){
-            // onObjectDetected.Invoke(item.Type);
-            visualizer.UpdateVis(item.Type);
+            onObjectDetected.Invoke(item.Type);
+            if (updateVisualizerAutomatically && visualizer != null)
+                visualizer.UpdateVis(item.Type);
         }
     }
 

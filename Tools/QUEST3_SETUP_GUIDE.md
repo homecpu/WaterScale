@@ -10,7 +10,7 @@ Keep the computer, headset, USB cable, and Python service connected while testin
 
 Current detection classes are apple, beef, beer, chocolate, coffee, egg, pasta, pizza, rice, tofu, table, computer, and chair. Computer includes laptop, monitor, and desktop-computer prompts. The existing `--eggs` flag enables this full vocabulary.
 
-Food classes use the project's existing demonstration water-use data. Tables, computers, and chairs display "Water data unavailable." Water cubes currently use a uniform 0.08 m size.
+Food classes use the project's existing demonstration water-use data. Tables, computers, and chairs display "Water data unavailable." Detected food classes now drive WaterVisualizer labels and internal cube scaling. The outer detection marker scale is 0.08.
 
 ## 2. Get the project
 
@@ -154,7 +154,7 @@ On Windows, an example path is `C:/Projects/WaterVis/weights`.
 10. In Scene List, enable only QuestDetection for this test build.
 11. Select the **Live Camera** object and locate its Quest Camera Uploader / Live Camera Viewer components.
 12. For USB mode, set Server Url to `http://127.0.0.1:8765`.
-13. Check that Visualization Prefab references `Assets/Prefabs/WaterCube.prefab`.
+13. Check that Visualization Prefab references `Assets/Prefabs/WaterParent.prefab`.
 14. Save the scene.
 
 The supplied scene already contains the Quest camera components. If the scene is missing, use **WaterVis → Create Quest 3 Detection Scene**.
@@ -225,7 +225,7 @@ The cubes currently help check placement. They can be restyled or removed for th
 
 Without a valid Unity scene-collider hit, boxes and cubes are drawn on an approximate plane 2 m from the captured camera. Lateral head motion may expose misalignment. Accurate physical placement requires depth or scene geometry. Results use the camera pose captured before the network request, but inference and transmission still introduce delay.
 
-WaterCube size is currently uniform and does not encode water volume. Existing food water values are demonstration data with different units.
+WaterVisualizer currently scales the internal cube using liters / 1000, capped at maxSize, and shows a multiplier above the cap. This preserves the existing visualization convention and has not been calibrated to physical water volume. Existing food water values are demonstration data with different units.
 
 Coffee, beer, chocolate, tofu, and other classes need testing with your actual items. A generic cup or bottle is insufficient evidence of its contents. Persistent object IDs and instance tracking are not implemented.
 
@@ -263,3 +263,43 @@ DetectionVisuals subscribes to results and reuses markers. QuestCameraUploader p
 ## Validation status
 
 The camera, USB upload, detection service, and Android compilation were exercised on the original Mac setup. Computer detection was confirmed from Quest uploads. The Windows instructions follow the official Unity/Meta setup and equivalent project commands; Windows deployment and all food-class recognition have yet to be verified on the teammate's hardware.
+
+## Updated detection-to-visualization integration
+
+Open QuestDetection and verify that the uploader's Visualization Prefab is WaterParent.
+The uploader supplies this prefab to DetectionVisuals. Each instance gets its own
+WaterVisualizer, initialized with the detected class's DataManager entry.
+Food labels and internal cube sizes update with detections; the mesh rotates independently.
+Table, Chair and Computer use a unit internal scale and a Water data unavailable label.
+Outer placement follows the detection box. Existing collider-based/fallback-depth limits apply.
+
+After updating these C# scripts and the prefab, rebuild the Quest app. Start
+quest_server.py --eggs, authorize the USB device and apply adb reverse for port 8765.
+Test Apple for label/size, Beef for capped size and multiplier, and Chair for the missing-data
+state. Verify that multiple targets get separate visualizations and all disappear on a blank view.
+
+## Controller selection and fixed visualization
+
+DetectionVisuals now draws outlines during scanning and creates a water visualization
+only after selection. Point either tracked Quest controller's visible ray at a detection
+box until the outline turns yellow, then press that controller's index trigger.
+Release before selecting again. Head gaze does not select objects.
+If boxes overlap, the smallest containing box is selected.
+
+The first selection creates one visualization approximately 0.6 m right, 0.2 m down,
+and 1.5 m ahead of the user's position and horizontal facing direction at that moment.
+Its world position remains fixed for the session. Selecting another detection updates
+the same visualization's data. Losing detections or looking away keeps the selected cube.
+Restarting the app resets this placement. It is session-local and has no saved spatial anchor.
+
+For an explicit placement, add DetectionVisuals to the Live Camera object in QuestDetection,
+assign its Source to QuestDetectionResults (add that component too if necessary), and
+assign Display Anchor to an empty world-space GameObject at the desired location.
+The uploader will reuse these components. The anchor pose is sampled on first selection.
+The existing automatic setup works without manually adding these components.
+
+Rebuild QuestDetection, start quest_server.py --eggs, and establish USB reverse.
+Verify no cube appears before a trigger press, controller-ray yellow hover feedback, one cube after
+selection, no movement when turning/walking, data changes when selecting another target,
+and persistence when the selected object leaves view.
+Controller tracking, trigger input, ray alignment and fixed placement require physical-device testing.
