@@ -73,5 +73,9 @@ public class DataManager : MonoBehaviour
         data.Add(WorldObject.Rice, new ObjectData(WorldObject.Rice, 2497, 68, 20, 11));             // Per kg.
         data.Add(WorldObject.Tofu, new ObjectData(WorldObject.Tofu, 2520, 3, 95, 2));               // Per kg.
         data.Add(WorldObject.Unknown, new ObjectData(WorldObject. Unknown, 0, 0, 0, 0, 0));         
+        data.Add(WorldObject.Computer, new ObjectData(WorldObject.Computer, 15415, 94, 4, 3));
+        data.Add(WorldObject.Chair, new ObjectData(WorldObject.Chair, 15415, 94, 4, 3));
+        data.Add(WorldObject.Table, new ObjectData(WorldObject.Table, 15415, 94, 4, 3));
     }
 }
+

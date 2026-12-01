@@ -17,7 +17,7 @@ public class WaterVisualizer : MonoBehaviour
         camera = Camera.main;
         dataManager = GetComponent<DataManager>();
         data = dataManager.data[WorldObject.Rice];
-        UpdateUI();
+        UpdateVis(WorldObject.Rice);
     }
 
     void Update()
