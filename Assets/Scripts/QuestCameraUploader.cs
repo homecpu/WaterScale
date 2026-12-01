@@ -90,7 +90,7 @@ public class QuestCameraUploader : MonoBehaviour
             }
             yield return null;
         }
-        while (scanning)
+        while (true)
         {
             Texture source = cameraAccess.GetTexture();
             if (source == null)
