@@ -35,9 +35,9 @@ public class WaterVisualizer : MonoBehaviour
         canvas.Rotate(new Vector3(0f, 180f, 0f));
     }
 
-    public void UpdateVis(ObjectData inData)
+    public void UpdateVis(WorldObject inData)
     {
-        data = inData;
+        data = dataManager.data[inData];
         ScaleCube(data.Liters / 1000f);
         UpdateUI();
     }

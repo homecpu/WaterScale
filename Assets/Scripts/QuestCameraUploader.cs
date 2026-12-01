@@ -17,6 +17,17 @@ public class QuestCameraUploader : MonoBehaviour
     private RenderTexture captureTarget;
     private Texture2D captureImage;
     private const string CameraPermission = "horizonos.permission.HEADSET_CAMERA";
+    public bool scanning = true;
+
+    public void StartScanning()
+    {
+        scanning = true;
+    }
+
+    public void StopScanning()
+    {
+        scanning = false;
+    }
 
     private IEnumerator Start()
     {
@@ -76,7 +87,7 @@ public class QuestCameraUploader : MonoBehaviour
             }
             yield return null;
         }
-        while (true)
+        while (scanning)
         {
             Texture source = cameraAccess.GetTexture();
             if (source == null)
@@ -115,6 +126,7 @@ public class QuestCameraUploader : MonoBehaviour
                 {
                     viewer.ApplyFrame(request.downloadHandler.text);
                     detectionResults.UpdateResults(request.downloadHandler.text, cameraAccess, capturePose);
+                    scanning = false;
                 }
                 else
                 {
