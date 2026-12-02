@@ -9,7 +9,7 @@ public class DetectionVisuals : MonoBehaviour
     public GameObject visualizationPrefab;
     public bool followCamera = false;
     public Transform displayAnchor;
-    public Vector3 initialDisplayOffset = new Vector3(0.6f, -0.2f, 1.5f);
+    public Vector3 initialDisplayOffset = new Vector3(5f, 0f, 0f);
     public float fallbackDistance = 2;
     // public float cubeSize = 0.08f;
     public float cubeSize = 1f;
