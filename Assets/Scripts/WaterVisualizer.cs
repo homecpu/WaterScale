@@ -63,8 +63,9 @@ public class WaterVisualizer : MonoBehaviour
         data = inData;
         ScaleCube(data.Liters / 1000f);
         if (label != null)
-            label.text = data.objectType + data.DataNote + "\nLiters: " + data.Liters +
-                (multiplier > 1 ? "\nx" + multiplier : "");
+            UpdateUI();
+            // label.text = data.objectType + data.DataNote + "\nLiters: " + data.Liters +
+            //     (multiplier > 1 ? "\nx" + multiplier : "");
     }
 
     public void ShowUnavailable(WorldObject type)
