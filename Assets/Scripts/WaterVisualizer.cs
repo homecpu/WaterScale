@@ -95,24 +95,25 @@ public class WaterVisualizer : MonoBehaviour
             return;
 
         Vector3 newSize;
+        float length = 0f;
         if(inSize > maxSize)
         {
-            float length = Mathf.Pow(maxSize, 1f/3f);
-            newSize = new Vector3(lenght, length, length);
+            length = Mathf.Pow(maxSize, 1f/3f);
+            newSize = new Vector3(length, length, length);
             multiplier = Mathf.CeilToInt(inSize / maxSize);
             waterCube.transform.localScale = newSize;
             return;
         }
 
-        float length = Mathf.Pow(inSize, 1f/3f)
-        newSize = new Vector3(lenght, length, length);
+        length = Mathf.Pow(inSize, 1f/3f);
+        newSize = new Vector3(length, length, length);
         waterCube.transform.localScale = newSize;
         multiplier = 1;
     }
 
     void UpdateUI()
     {
-        // string content = data.objectType.ToString();
+        string content = data.objectType.ToString();
         // content += "\n";
         // content += "Liters: ";
         // content += data.Liters;
@@ -120,7 +121,7 @@ public class WaterVisualizer : MonoBehaviour
         if(multiplier > 1)
             content = "x" + multiplier.ToString();
         else
-            content = ""
+            content = "";
 
         label.text = content;
     }
