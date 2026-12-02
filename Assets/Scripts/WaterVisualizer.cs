@@ -76,7 +76,8 @@ public class WaterVisualizer : MonoBehaviour
 
     public void MoveCube(Vector3 pos)
     {
-        if (waterCube != null) waterCube.transform.position = pos;
+        if (waterCube != null)
+            waterCube.transform.position = pos;
     }
 
     public void RotateCube(float delta)
@@ -99,6 +100,7 @@ public class WaterVisualizer : MonoBehaviour
             float length = Mathf.Pow(maxSize, 1f/3f);
             newSize = new Vector3(lenght, length, length);
             multiplier = Mathf.CeilToInt(inSize / maxSize);
+            waterCube.transform.localScale = newSize;
             return;
         }
 

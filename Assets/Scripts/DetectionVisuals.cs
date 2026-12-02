@@ -11,7 +11,8 @@ public class DetectionVisuals : MonoBehaviour
     public Transform displayAnchor;
     public Vector3 initialDisplayOffset = new Vector3(0.6f, -0.2f, 1.5f);
     public float fallbackDistance = 2;
-    public float cubeSize = 0.08f;
+    // public float cubeSize = 0.08f;
+    public float cubeSize = 1f;
     public float cubeGap = 0.04f;
     private readonly List<LineRenderer> markers = new List<LineRenderer>();
     private readonly List<DetectedWorldObject> current = new List<DetectedWorldObject>();
