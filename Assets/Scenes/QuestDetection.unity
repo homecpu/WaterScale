@@ -832,7 +832,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestCameraUploader
   viewer: {fileID: 1817287275}
   cameraAccess: {fileID: 1558400044}
-  visualizationPrefab: {fileID: 2038100644503037746, guid: 6e57ab0cef3d6e347be871de2cb54236, type: 3}
+  visualizationPrefab: {fileID: 7247774102613002054, guid: 531535b2ff44f774485cdf2256b07987, type: 3}
   visualizationAnchor: {fileID: 0}
   showCameraPreview: 0
   scanning: 1
