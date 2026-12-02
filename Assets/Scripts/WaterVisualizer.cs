@@ -5,7 +5,7 @@ public class WaterVisualizer : MonoBehaviour
 {
     [SerializeField] private TMP_Text label;
     public GameObject waterCube;
-    [SerializeField] private float maxSize = 5.0f;
+    [SerializeField] private float maxSize = 3.0f;
     private Camera viewCamera;
     private ObjectData data;
     private int multiplier = 1;
