@@ -5,7 +5,7 @@ public class WaterVisualizer : MonoBehaviour
 {
     [SerializeField] private TMP_Text label;
     public GameObject waterCube;
-    [SerializeField] private float maxSize = 5.0f;
+    [SerializeField] private float maxSize = 27.0f;
     private Camera viewCamera;
     private ObjectData data;
     private int multiplier = 1;
@@ -96,25 +96,29 @@ public class WaterVisualizer : MonoBehaviour
         Vector3 newSize;
         if(inSize > maxSize)
         {
-            newSize = new Vector3(maxSize, maxSize, maxSize);
+            float length = Mathf.Pow(maxSize, 1f/3f);
+            newSize = new Vector3(lenght, length, length);
             multiplier = Mathf.CeilToInt(inSize / maxSize);
             return;
         }
 
-        newSize = new Vector3(inSize, inSize, inSize);
+        float length = Mathf.Pow(inSize, 1f/3f)
+        newSize = new Vector3(lenght, length, length);
         waterCube.transform.localScale = newSize;
         multiplier = 1;
     }
 
     void UpdateUI()
     {
-        string content = data.objectType.ToString();
-        content += "\n";
-        content += "Liters: ";
-        content += data.Liters;
-        content += "\n";
+        // string content = data.objectType.ToString();
+        // content += "\n";
+        // content += "Liters: ";
+        // content += data.Liters;
+        // content += "\n";
         if(multiplier > 1)
-            content += "x" + multiplier.ToString();
+            content = "x" + multiplier.ToString();
+        else
+            content = ""
 
         label.text = content;
     }
